@@ -792,45 +792,65 @@ public class LemGame {
         nukeOld = false;
 
         if (showPreview) {
-	        String music = level.getMusic();
-	        try {
-	        	LemGame.musicCaption = "";
-	            if (music == null) {
-	                music = levelPacks.get(curLevelPack).getInfo(curRating, curLevelNumber).getMusic();
-	            }
-	            if (music == null) {
-	                music = Music.getRandomTrack(level.getStyleName());
-	            }
-	            Music.load("music/" + music);
-	        } catch (ResourceException ex) {
-	        	LemGame.musicCaption = " - Missing music '" + music + "'";
-	        	try {
-	        		music = Music.getRandomTrack("");
-	        		Music.load("music/" + music);
-	        	} catch (ResourceException ex2) {
-	        		music = "";
-	        	}
-	        } catch (LemException ex) {
-	            if (music==null) {
-	                music = "";
-	            }
-	            // get the "real" file, from the requested resource:
-	            Resource resource = Core.findResource("music/" + music, Core.MUSIC_EXTENSIONS);
-	            String ext = FilenameUtils.getExtension(resource.getFileName()).toLowerCase(Locale.ROOT);
-	            // only show the error if it's not .ogg (.ogg not playing properly is the result of missing dependencies)
-	            if(!ext.equals("ogg")) {
-	                JOptionPane.showMessageDialog(null, "Unable to load music resource:\n" + ex.getMessage() + "\n\nAttempting fallback.", "Error Loading Music", JOptionPane.ERROR_MESSAGE);
-	            }
-	            try {
-	                music = Music.getRandomTrack(level.getStyleName());
-	                Music.load("music/" + music);
-	            } catch (ResourceException ex2) {
-	                Core.musicResourceError(music);
-	                return;
-	            } catch (LemException ex2) {
-	                JOptionPane.showMessageDialog(null, "Unable to load music resource:\n" + ex2.getMessage() + "\n\nNo music will play for this level.", "Error Loading Music", JOptionPane.ERROR_MESSAGE);
-	            }
-	        }
+        	LemGame.musicCaption = "";
+
+        	// 1. Try the level's music
+        	String music = level.getMusic();
+        	boolean musicLoaded = Music.tryLoadMusic(music);
+        	if (!musicLoaded && music != null && !music.isEmpty())
+        	    LemGame.musicCaption = " - Missing music '" + music + "'";
+
+        	// 2. Try the level pack's music
+        	if (!musicLoaded) {
+        	    music = levelPacks.get(curLevelPack).getInfo(curRating, curLevelNumber).getMusic();
+        	    musicLoaded = Music.tryLoadMusic(music);
+        	}
+        	if (!musicLoaded && music != null && !music.isEmpty()) {
+        	    if (!LemGame.musicCaption.isEmpty())
+        	        LemGame.musicCaption += ", and '" + music + "'";
+        	    else
+        	    	LemGame.musicCaption += "Missing music '" + music + "'";
+        	}
+
+        	// 3. Try the next playlist track.
+        	if (!musicLoaded) {
+        	    music = Music.getNextPlaylistTrack();
+        	    try {
+        	        Music.load("music/" + music);
+        	        musicLoaded = true;
+        	    }
+        	    catch (ResourceException ex) {
+        	        Core.musicResourceError(music);
+        	    }
+        	    catch (LemException ex) {
+        	        // Get the "real" file, from the requested resource.
+        	        String ext = "";
+        	        try {
+        	            Resource resource = Core.findResource("music/" + music, Core.MUSIC_EXTENSIONS);
+        	            ext = FilenameUtils.getExtension(resource.getFileName()).toLowerCase(Locale.ROOT);
+        	        }
+        	        catch (ResourceException ignored) {
+        	            // Unable to determine the file extension.
+        	        }
+        	        // Only show the error if it's not .ogg.
+        	        if (!ext.equals("ogg")) {
+
+        	            JOptionPane.showMessageDialog(null,
+        	                    "Unable to load music resource:\n" +
+        	                    ex.getMessage() +
+        	                    "\n\nNo music will play for this level.",
+        	                    "Error Loading Music",
+        	                    JOptionPane.ERROR_MESSAGE
+        	            );
+        	        }
+        	    }
+        	}
+
+        	// 4. No music could be loaded.
+        	if (!musicLoaded) {
+        	    music = "";
+        	}     	
+        	
 	        Music.setGain(musicGain);
         }
         sound.setGain(soundGain);
