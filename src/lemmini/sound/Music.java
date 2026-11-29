@@ -1,5 +1,7 @@
 package lemmini.sound;
 
+import java.io.BufferedReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 //import java.util.Iterator;
@@ -59,6 +61,7 @@ public class Music {
     private static List<String> musicPlaylist = new ArrayList<>(); // TODO Allow user to specify a default playlist via a file in 'music'
     /** Current playlist position */
     private static int playlistPosition = 0;
+    private static boolean playlistInitialized = false;
     /** MOD music object */
     private static ModMusic modMusic;
     /** MIDI music object */
@@ -150,46 +153,70 @@ public class Music {
     }
     
     /**
-     * Get a list of all available music tracks.
+     * Builds a playlist from the available music - can be optionally overridden by user
      */
-    private static List<String> getMusicList(final String style) {
-
-        List<String> musicList = Core.searchForResources(
-                "music/" + style + "/",
-                true,
-                Core.MUSIC_EXTENSIONS
+    private static void buildMusicPlaylist() {
+        List<String> availableMusic = Core.searchForResources(
+            "music/", true, Core.MUSIC_EXTENSIONS
         ).stream()
-                .map(FilenameUtils::removeExtension)
-                .map(music -> music.toLowerCase(Locale.ROOT))
-                .filter(music -> !music.endsWith("_intro"))
-                .map(music -> style.isEmpty() ? music : style + "/" + music)
-                .distinct()
-                .collect(Collectors.toList());
+            .filter(file -> !FilenameUtils.removeExtension(file).toLowerCase(Locale.ROOT).endsWith("_intro"))
+            .collect(Collectors.toList());
 
-        if (musicList.isEmpty() && !style.isEmpty())
-            return getMusicList("");
-
-        return musicList;
+        // Try to load the user's custom playlist
+        try {
+            Resource playlistResource = Core.findResource(
+                "music/default_playlist.ini", true
+            );
+            try (BufferedReader reader = playlistResource.getBufferedReader()) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String entry = line.trim();
+                    if (entry.isEmpty() || entry.startsWith(";") || entry.startsWith("#"))
+                        continue;
+                    boolean hasExtension = !FilenameUtils.getExtension(entry).isEmpty();
+                    for (String file : availableMusic) {
+                        boolean matches;
+                        if (hasExtension) {
+                            matches = file.equalsIgnoreCase(entry);
+                        } else {
+                            matches = FilenameUtils.removeExtension(file)
+                                .equalsIgnoreCase(entry);
+                        }
+                        if (matches) {
+                            musicPlaylist.add(file);
+                            break;
+                        }
+                    }
+                }
+            }
+        } catch (ResourceException | IOException e) {
+            // No usable custom playlist: fall back to the music directory
+        }
+        // If the custom playlist was missing or contained no valid tracks,  use the available music files instead.
+        if (musicPlaylist.isEmpty()) {
+            musicPlaylist.addAll(availableMusic);
+            Collections.shuffle(musicPlaylist);
+        }
+        playlistPosition = 0;
     }
     
 
 	/**
-	 * Get the next track from the shuffled playlist.
+	 * Get the next track from the shuffled playlist
 	 */
-	public static String getNextPlaylistTrack() {
-	    if (musicPlaylist.isEmpty()) {
-	        musicPlaylist = getMusicList("");
-	        Collections.shuffle(musicPlaylist);
-	        playlistPosition = 0;
-	    }
-	    if (musicPlaylist.isEmpty())
-	        return "";
-	    String music = musicPlaylist.get(playlistPosition);
-	    playlistPosition++;
-	    if (playlistPosition >= musicPlaylist.size())
-	        playlistPosition = 0;
-	    return music;
-	}
+    public static String getNextPlaylistTrack() {
+        if (!playlistInitialized) {
+            buildMusicPlaylist();
+            playlistInitialized = true;
+        }
+        if (musicPlaylist.isEmpty())
+            return "";
+        String track = musicPlaylist.get(playlistPosition);
+        playlistPosition++;
+        if (playlistPosition >= musicPlaylist.size())
+            playlistPosition = 0;
+        return track;
+    }
 
     /**
      * Play music.
