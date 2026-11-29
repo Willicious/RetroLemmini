@@ -59,8 +59,6 @@ public class Music {
     private static List<String> musicPlaylist = new ArrayList<>(); // TODO Allow user to specify a default playlist via a file in 'music'
     /** Current playlist position */
     private static int playlistPosition = 0;
-    /** Last track played from playlist */
-    private static String lastPlaylistTrack = "";
     /** MOD music object */
     private static ModMusic modMusic;
     /** MIDI music object */
