@@ -1,11 +1,11 @@
 ﻿# LVL 212 Its Boxing Day.rlv
-# Created with RetroLemmini Editor Version 1.2
-# RetroLemmini Level Version 9
+# Created with RetroLemmini Editor Version 2.1
+# RetroLemmini Level Version 11
 
 # Level stats
-name =  It's Boxing Day!
+name = It's Boxing Day!
 author = 
-version = 9
+version = 11
 releaseRate = 20
 maxReleaseRate = 99
 lockReleaseRate = False
@@ -22,6 +22,7 @@ numMiners = 0
 numDiggers = 1
 xPosCenter = 1112
 yPosCenter = 136
+directDrop = False
 superlemming = False
 forceNormalTimerSpeed = True
 maxFallDistance = 126
@@ -83,42 +84,43 @@ terrain_33 = 1, 804, 90, 8
 terrain_34 = 7, 442, 206, 0
 terrain_35 = 3, 500, 296, 0
 terrain_36 = 0, 204, 2, 0
-terrain_37 = 0, 242, 66, 0
-terrain_38 = 0, 160, 106, 0
-terrain_39 = 0, 222, 144, 0
-terrain_40 = 1, 390, 168, 0
-terrain_41 = 3, 574, 286, 0
-terrain_42 = 7, 432, 158, 8
-terrain_43 = 5, 350, 218, 0
-terrain_44 = 0, 196, 218, 0
-terrain_45 = 1, 144, 206, 0
-terrain_46 = 6, 502, 98, 0
-terrain_47 = 1, 132, 262, 0
-terrain_48 = 3, 588, 302, 0
-terrain_49 = 3, 668, 294, 0
-terrain_50 = 2, 746, 296, 0
-terrain_51 = 31, 844, 302, 0
-terrain_52 = 3, 850, 304, 0
-terrain_53 = 5, 918, 196, 4
-terrain_54 = 5, 1004, 114, 4
-terrain_55 = 0, 1088, 116, 0
-terrain_56 = 0, 1020, 202, 8
-terrain_57 = 0, 1136, 206, 0
-terrain_58 = 14, 1200, 94, 8
-terrain_59 = 8, 984, 298, 8
-terrain_60 = 1, 1060, 268, 8
-terrain_61 = 3, 1212, 122, 0
-terrain_62 = 3, 1260, 124, 0
-terrain_63 = 2, 1318, 130, 0
-terrain_64 = 4, 1344, 146, 8
-terrain_65 = 6, 1294, 142, 8
-terrain_66 = 3, 84, 114, 0
-terrain_67 = 4, 448, 118, 8
-terrain_68 = 6, 502, 28, 0
-terrain_69 = 6, 500, 58, 0
-terrain_70 = 1, 488, 190, 0
-terrain_71 = 1, 468, 230, 8
-terrain_72 = 3, 124, 138, 0
+terrain_37 = 15, 290, -16, 0
+terrain_38 = 0, 242, 66, 0
+terrain_39 = 0, 160, 106, 0
+terrain_40 = 0, 222, 144, 0
+terrain_41 = 1, 390, 168, 0
+terrain_42 = 3, 574, 286, 0
+terrain_43 = 7, 432, 158, 8
+terrain_44 = 5, 350, 218, 0
+terrain_45 = 0, 196, 218, 0
+terrain_46 = 1, 144, 206, 0
+terrain_47 = 6, 502, 98, 0
+terrain_48 = 1, 132, 262, 0
+terrain_49 = 3, 588, 302, 0
+terrain_50 = 3, 668, 294, 0
+terrain_51 = 2, 746, 296, 0
+terrain_52 = 31, 844, 302, 0
+terrain_53 = 3, 850, 304, 0
+terrain_54 = 5, 918, 196, 4
+terrain_55 = 5, 1004, 114, 4
+terrain_56 = 0, 1088, 116, 0
+terrain_57 = 0, 1020, 202, 8
+terrain_58 = 0, 1136, 206, 0
+terrain_59 = 14, 1200, 94, 8
+terrain_60 = 8, 984, 298, 8
+terrain_61 = 1, 1060, 268, 8
+terrain_62 = 3, 1212, 122, 0
+terrain_63 = 3, 1260, 124, 0
+terrain_64 = 2, 1318, 130, 0
+terrain_65 = 4, 1344, 146, 8
+terrain_66 = 6, 1294, 142, 8
+terrain_67 = 3, 84, 114, 0
+terrain_68 = 4, 448, 118, 8
+terrain_69 = 6, 502, 28, 0
+terrain_70 = 6, 500, 58, 0
+terrain_71 = 1, 488, 190, 0
+terrain_72 = 1, 468, 230, 8
+terrain_73 = 3, 124, 138, 0
 
 # Steel
 # X position, Y position, width, height, flags (optional)
