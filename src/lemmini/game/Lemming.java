@@ -492,7 +492,20 @@ public class Lemming {
                         newType = getExploderType();
                         break;
                     }
+                    // climbers at the top of the level
                     if (y <= LemGame.getTopBoundary() + 1) {
+                        flipDir();
+                        if (dir == Direction.LEFT) {
+                            x -= 1;
+                        } else {
+                            x += 1;
+                        }
+                        newType = Type.FALLER;
+                        counter = 0;
+                        break;
+                    }
+                    // check if the lem can continue climbing
+                    if (!freeAboveClimber()) {
                         flipDir();
                         if (dir == Direction.LEFT) {
                             x -= 1;
@@ -530,18 +543,7 @@ public class Lemming {
                         case 13:
                         case 14:
                         case 15:
-                            if (!freeAboveClimber()) {
-                                flipDir();
-                                if (dir == Direction.LEFT) {
-                                    x -= 1;
-                                } else {
-                                    x += 1;
-                                }
-                                newType = Type.FALLER;
-                                counter = 0;
-                            } else {
-                                y -= CLIMBER_STEP;
-                            }
+                            y -= CLIMBER_STEP;
                             break;
                         default:
                             break;
@@ -1596,9 +1598,17 @@ public class Lemming {
         if (xm < 0 || xm >= LemGame.getWidth())
             return false;
 
-        int checkY = Math.max(topLimit, y - 1);
         Stencil stencil = LemGame.getStencil();
-        return !BooleanUtils.toBoolean(stencil.getMask(xm, checkY) & Stencil.MSK_BRICK);
+        for (int i = 1; i <= 13; i++) {
+            int checkY = y - i;
+            if (checkY < 0 || checkY >= LemGame.getHeight())
+                continue;
+            if (BooleanUtils.toBoolean(
+                    stencil.getMask(xm, checkY) & Stencil.MSK_BRICK)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
