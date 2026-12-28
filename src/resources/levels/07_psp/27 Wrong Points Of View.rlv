@@ -1,11 +1,11 @@
 ﻿# LVL 27 Wrong Point Of View.rlv
-# Created with RetroLemmini Editor Version 1.2
-# RetroLemmini Level Version 4
+# Created with RetroLemmini Editor Version 2.1
+# RetroLemmini Level Version 5
 
 # Level stats
-name = Wrong Point Of View
+name = Wrong Points Of View
 author = 
-version = 4
+version = 5
 releaseRate = 50
 maxReleaseRate = 99
 lockReleaseRate = False
@@ -22,6 +22,7 @@ numMiners = 0
 numDiggers = 0
 xPosCenter = 480
 yPosCenter = 148
+directDrop = False
 superlemming = False
 forceNormalTimerSpeed = True
 maxFallDistance = 126

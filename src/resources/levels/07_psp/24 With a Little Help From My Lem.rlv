@@ -1,11 +1,11 @@
 ﻿# LVL 24 With a Little Help From My Lem.rlv
-# Created with RetroLemmini Editor Version 1.2
-# RetroLemmini Level Version 3
+# Created with RetroLemmini Editor Version 2.1
+# RetroLemmini Level Version 11
 
 # Level stats
-name = with a little help from my Lem
+name = With a little help from my Lem
 author = 
-version = 3
+version = 11
 releaseRate = 80
 maxReleaseRate = 99
 lockReleaseRate = False
@@ -22,6 +22,7 @@ numMiners = 0
 numDiggers = 2
 xPosCenter = 1100
 yPosCenter = 160
+directDrop = False
 superlemming = False
 forceNormalTimerSpeed = True
 maxFallDistance = 126
@@ -41,8 +42,8 @@ rightBoundary = -16
 # Flags (combining allowed): 1 = inverted, 2 = fake, 4 = inverted trigger, 8 = flipped, 16 = rotated
 object_0 = 1, 1120, 0, 0, 0, 0
 object_1 = 1, 848, 192, 0, 0, 0
-object_2 = 9, 1264, 272, 0, 0, 0
-object_3 = 6, 1360, 264, 0, 0, 0
+object_2 = 9, 1264, 278, 0, 0, 0
+object_3 = 6, 1360, 268, 0, 0, 0
 object_4 = 5, 508, 270, 4, 0, 0
 object_5 = 5, 380, 270, 0, 0, 0
 object_6 = 5, 252, 270, 4, 0, 0
@@ -69,7 +70,7 @@ terrain_3 = 4, 968, 316, 64
 terrain_4 = 4, 1064, 316, 64
 terrain_5 = 4, 776, 316, 64
 terrain_6 = 26, 834, 300, 64
-terrain_7 = 59, 840, 288, 72
+terrain_7 = 59, 840, 287, 72
 terrain_8 = 26, 798, 280, 64
 terrain_9 = 26, 718, 236, 72
 terrain_10 = 26, 686, 248, 72
