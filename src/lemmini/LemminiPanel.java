@@ -1943,6 +1943,7 @@ public class LemminiPanel extends JPanel implements Runnable {
                 if (FilenameUtils.getExtension(replayPath.getFileName().toString()).equalsIgnoreCase("rpl")) {
                     ReplayLevelInfo rli = LemGame.loadReplay(replayPath);
                     if (rli != null) {
+                    	LemGame.replayCaption = null; // reset caption
                     	int[] level = findReplayLevel(rli);
 
                     	if (level != null) {
