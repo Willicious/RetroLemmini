@@ -1876,7 +1876,7 @@ public class LemminiPanel extends JPanel implements Runnable {
             if (rnTemp < ratings.size()) {
                 rn = rnTemp;
             }
-            if (rn < 0 || ToolBox.looselyEquals(ratings.get(rn), rli.getRatingName())) {
+            if (rn < 0 || !ToolBox.looselyEquals(ratings.get(rn), rli.getRatingName())) {
                 for (int i = 0; i < ratings.size(); i++) {
                     if (ToolBox.looselyEquals(ratings.get(i), rli.getRatingName())) {
                         rn = i;
@@ -1896,7 +1896,7 @@ public class LemminiPanel extends JPanel implements Runnable {
                 if (lnTemp < levels.size()) {
                     ln = lnTemp;
                 }
-                if (ln < 0 || ToolBox.looselyEquals(levels.get(ln), rli.getLvlName())) {
+                if (ln < 0 || !ToolBox.looselyEquals(levels.get(ln), rli.getLvlName())) {
                     for (int i = 0; i < levels.size(); i++) {
                         if (ToolBox.looselyEquals(levels.get(i), rli.getLvlName())) {
                             ln = i;
