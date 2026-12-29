@@ -1860,6 +1860,7 @@ public class LemminiPanel extends JPanel implements Runnable {
                     checkForDMARemasters(rli.getLevelPack(), lpTemp.getName())) {
                 lpn = i;
                 lp = lpTemp;
+                break;
             }
         }
         
@@ -1879,6 +1880,7 @@ public class LemminiPanel extends JPanel implements Runnable {
                 for (int i = 0; i < ratings.size(); i++) {
                     if (ToolBox.looselyEquals(ratings.get(i), rli.getRatingName())) {
                         rn = i;
+                        break;
                     }
                 }
             }
@@ -1898,6 +1900,7 @@ public class LemminiPanel extends JPanel implements Runnable {
                     for (int i = 0; i < levels.size(); i++) {
                         if (ToolBox.looselyEquals(levels.get(i), rli.getLvlName())) {
                             ln = i;
+                            break;
                         }
                     }
                 }
