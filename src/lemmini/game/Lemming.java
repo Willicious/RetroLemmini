@@ -505,7 +505,21 @@ public class Lemming {
                         case 5:
                         case 6:
                         case 7:
-                            if (reachedPlateau(idx + 13)) {
+                        	int xm = x + (dir == Direction.RIGHT ? -1 : 1);
+                            Stencil stencil = LemGame.getStencil();
+                            boolean blocked = false;
+                            for (int dy = 1; dy <= 14; dy++) {
+                                if (y - dy >= 0 && BooleanUtils.toBoolean(stencil.getMask(xm, y - dy) & Stencil.MSK_BRICK)) {
+                                    blocked = true;
+                                    break;
+                                }
+                            }
+                            if (blocked) {
+                                flipDir();
+                                x += (dir == Direction.LEFT) ? -1 : 1;
+                                newType = Type.FALLER;
+                                counter = 0;
+                            } else if (reachedPlateau(idx + 13)) {
                                 counter = 0;
                                 y += -idx + 4;
                                 newType = Type.HOISTER;
