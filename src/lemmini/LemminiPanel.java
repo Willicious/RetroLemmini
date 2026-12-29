@@ -1864,10 +1864,20 @@ public class LemminiPanel extends JPanel implements Runnable {
             }
         }
         
-        // check external levels if no match is found
-        if (lpn < 0) { 
+        // check external levels if no match is found - match by level name only, ignoring position
+        if (lpn < 0) {
+        	if (LemGame.getLevelPackCount() == 0)
+                return null; // should never happen
         	lp = LemGame.getLevelPack(0);
         	lpn = 0;
+        }
+        if (lpn == 0) {
+            List<String> levels = lp.getLevels(0);
+            for (int i = 0; i < levels.size(); i++) {
+                if (ToolBox.looselyEquals(levels.get(i), rli.getLvlName())) {
+                    return new int[] { 0, 0, i };
+                }
+            }
         }
         
         if (lp != null && lpn >= 0) {
@@ -1884,11 +1894,6 @@ public class LemminiPanel extends JPanel implements Runnable {
                         break;
                     }
                 }
-            }
-            
-            // check external levels if no match is found
-            if (rn < 0) { 
-            	rn = 0;
             }
             
             if (rn >= 0) {
