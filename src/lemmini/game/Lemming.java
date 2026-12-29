@@ -1573,12 +1573,9 @@ public class Lemming {
      * Get number of free pixels above the lemming (max of step is checked).
      */
     private boolean freeAboveClimber() {
-        if (x < LemGame.getLeftBoundary()
-                || x >= LemGame.getWidth() + LemGame.getRightBoundary()
-                || y <= LemGame.getTopBoundary()) {
+        if (x < LemGame.getLeftBoundary() || x >= LemGame.getWidth() + LemGame.getRightBoundary() || y <= LemGame.getTopBoundary()) {
             return false;
         }
-
         int ym = y - 18;
         int xm = x;
         if (dir == Direction.LEFT) {
@@ -1587,7 +1584,8 @@ public class Lemming {
             xm -= 1;
         }
         Stencil stencil = LemGame.getStencil();
-        return ym >= 0 && !BooleanUtils.toBoolean((stencil.getMask(xm, ym) & Stencil.MSK_BRICK));
+        return (ym >= 0 || (ym >= -2 && !BooleanUtils.toBoolean(stencil.getMask(xm, 0) & Stencil.MSK_BRICK)))
+                && !BooleanUtils.toBoolean(stencil.getMask(xm, Math.max(0, ym)) & Stencil.MSK_BRICK);
     }
 
     /**
@@ -1634,14 +1632,13 @@ public class Lemming {
      * Check if climber reached a plateau he can walk on.
      */
     private boolean reachedPlateau(final int hand) {
-        if (x - 2 < LemGame.getLeftBoundary()
-                || x + 2 >= LemGame.getWidth() + LemGame.getRightBoundary()) {
+        if (x - 2 < LemGame.getLeftBoundary() || x + 2 >= LemGame.getWidth() + LemGame.getRightBoundary()) {
             return false;
         }
         int ym = y - hand;
         if (ym >= LemGame.getHeight()) {
             return true;
-        } else if (ym < 0 || ym <= LemGame.getTopBoundary()) {
+        } else if (ym < 0 || ym < LemGame.getTopBoundary() - 1) {
             return false;
         }
         int pos = x;
